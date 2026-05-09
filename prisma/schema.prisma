@@ -1,0 +1,244 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model SuperAdmin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
+
+model Institute {
+  id            String    @id @default(cuid())
+  name          String
+  slug          String    @unique
+  logoUrl       String?
+  primaryColor  String    @default("#6366f1")
+  contactEmail  String?
+  contactPhone  String?
+  maxSeats      Int       @default(100)
+  isActive      Boolean   @default(true)
+  licenseExpiry DateTime
+  createdAt     DateTime  @default(now())
+  users         User[]
+  batches       Batch[]
+}
+
+model User {
+  id                     String                  @id @default(cuid())
+  studentId              String                  @unique
+  name                   String
+  email                  String                  @unique
+  phone                  String?
+  password               String
+  role                   Role                    @default(STUDENT)
+  instituteId            String?
+  institute              Institute?              @relation(fields: [instituteId], references: [id])
+  batchId                String?
+  batch                  Batch?                  @relation(fields: [batchId], references: [id])
+  isActive               Boolean                 @default(true)
+  forcePasswordChange    Boolean                 @default(true)
+  sessionToken           String?
+  deviceFingerprint      String?
+  currentStreak          Int                     @default(0)
+  lastStreakDate         DateTime?
+  lastLoginAt            DateTime?
+  createdAt              DateTime                @default(now())
+  quizSessions           QuizSession[]
+  quizAttempts           QuizAttempt[]
+  lessons                Lesson[]
+  conceptMasteries       ConceptMastery[]
+  loginLogs              LoginAuditLog[]
+  currentAffairsAttempts CurrentAffairsAttempt[]
+}
+
+enum Role {
+  SUPER_ADMIN
+  INSTITUTE_ADMIN
+  BATCH_MANAGER
+  STUDENT
+}
+
+model Batch {
+  id          String        @id @default(cuid())
+  name        String
+  instituteId String
+  institute   Institute     @relation(fields: [instituteId], references: [id])
+  description String?
+  isActive    Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  users       User[]
+  sessions    QuizSession[]
+}
+
+model Question {
+  id                    String       @id @default(cuid())
+  text                  String       @db.Text
+  optionA               String       @db.Text
+  optionB               String       @db.Text
+  optionC               String       @db.Text
+  optionD               String       @db.Text
+  correctOption         String
+  explanationCorrect    String       @db.Text
+  explanationA          String       @db.Text
+  explanationB          String       @db.Text
+  explanationC          String       @db.Text
+  explanationD          String       @db.Text
+  subject               String
+  conceptTag            String
+  topicArea             String
+  difficulty            Int
+  difficultyLabel       String
+  questionType          QuestionType @default(AI_GENERATED)
+  isFallback            Boolean      @default(false)
+  fallbackForConceptTag String?
+  sourceYear            Int?
+  isApproved            Boolean      @default(true)
+  timesAttempted        Int          @default(0)
+  timesCorrect          Int          @default(0)
+  createdAt             DateTime     @default(now())
+  attempts              QuizAttempt[]
+}
+
+enum QuestionType {
+  PAST_PAPER
+  AI_GENERATED
+  AI_HARDER
+}
+
+model PastPaperAnalysis {
+  id             String   @id @default(cuid())
+  subject        String
+  topicArea      String
+  conceptTag     String
+  frequencyCount Int      @default(1)
+  yearsAppeared  String
+  weightage      Float    @default(0)
+  analysisDate   DateTime @default(now())
+
+  @@unique([subject, conceptTag])
+}
+
+model QuizSession {
+  id                   String        @id @default(cuid())
+  userId               String
+  user                 User          @relation(fields: [userId], references: [id])
+  batchId              String?
+  batch                Batch?        @relation(fields: [batchId], references: [id])
+  subject              String
+  status               SessionStatus @default(IN_PROGRESS)
+  currentQuestionIndex Int           @default(0)
+  currentDifficulty    Int           @default(3)
+  consecutiveCorrect   Int           @default(0)
+  consecutiveWrong     Int           @default(0)
+  score                Int           @default(0)
+  totalQuestions       Int           @default(100)
+  percentile           Float?
+  startedAt            DateTime      @default(now())
+  completedAt          DateTime?
+  attempts             QuizAttempt[]
+}
+
+enum SessionStatus {
+  IN_PROGRESS
+  PAUSED_FOR_DIAGNOSIS
+  COMPLETED
+  ABANDONED
+}
+
+model QuizAttempt {
+  id                  String      @id @default(cuid())
+  sessionId           String
+  session             QuizSession @relation(fields: [sessionId], references: [id])
+  userId              String
+  user                User        @relation(fields: [userId], references: [id])
+  questionId          String
+  question            Question    @relation(fields: [questionId], references: [id])
+  selectedOption      String
+  isCorrect           Boolean
+  isFallbackQuestion  Boolean     @default(false)
+  diagnosisTriggered  Boolean     @default(false)
+  conceptTag          String
+  subject             String
+  difficultyAtAttempt Int
+  timeTakenSeconds    Int         @default(0)
+  createdAt           DateTime    @default(now())
+}
+
+model ConceptMastery {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  subject         String
+  conceptTag      String
+  topicArea       String
+  failCount       Int      @default(0)
+  passCount       Int      @default(0)
+  masteryScore    Int      @default(0)
+  masteryLevel    String   @default("UNKNOWN")
+  lastAttemptedAt DateTime @default(now())
+
+  @@unique([userId, conceptTag])
+}
+
+model Lesson {
+  id             String    @id @default(cuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id])
+  subject        String
+  conceptTag     String
+  topicArea      String
+  title          String
+  whyYouFailed   String    @db.Text
+  coreConcept    String    @db.Text
+  keyPoints      String    @db.Text
+  memoryAid      String    @db.Text
+  practiceQ      String    @db.Text
+  commonMistakes String    @db.Text
+  examTip        String    @db.Text
+  isRevised      Boolean   @default(false)
+  revisedAt      DateTime?
+  createdAt      DateTime  @default(now())
+}
+
+model CurrentAffairsPost {
+  id            String                  @id @default(cuid())
+  title         String
+  summary       String                  @db.Text
+  fullContent   String                  @db.Text
+  category      String
+  examRelevance String                  @db.Text
+  quizQuestion  String                  @db.Text
+  isPublished   Boolean                 @default(true)
+  publishedAt   DateTime                @default(now())
+  createdAt     DateTime                @default(now())
+  attempts      CurrentAffairsAttempt[]
+}
+
+model CurrentAffairsAttempt {
+  id         String             @id @default(cuid())
+  userId     String
+  user       User               @relation(fields: [userId], references: [id])
+  postId     String
+  post       CurrentAffairsPost @relation(fields: [postId], references: [id])
+  isCorrect  Boolean
+  answeredAt DateTime           @default(now())
+
+  @@unique([userId, postId])
+}
+
+model LoginAuditLog {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  ipAddress  String?
+  deviceInfo String?
+  status     String
+  createdAt  DateTime @default(now())
+}
