@@ -1,0 +1,328 @@
+{
+  "pages": {
+    "/_not-found/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/app/_not-found/page-0bec87143166a703.js"
+    ],
+    "/layout": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/css/c7efde3f78a9915b.css",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/app/layout-c0c2773957864b30.js"
+    ],
+    "/change-password/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/app/change-password/page-e76ffba9b9b039f8.js"
+    ],
+    "/login/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/app/login/page-4b3246f4ce89e730.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/app/page-d911f7e700b22168.js"
+    ],
+    "/admin/institutes/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/app/admin/institutes/page-b56b2e917177e2e7.js"
+    ],
+    "/admin/layout": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/app/admin/layout-d1a67f08e20ef319.js"
+    ],
+    "/admin/current-affairs/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/6235-387d02e46c98091b.js",
+      "static/chunks/app/admin/current-affairs/page-34134afc92e8c6f1.js"
+    ],
+    "/admin/admins/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/app/admin/admins/page-d8121af10d8da8b8.js"
+    ],
+    "/admin/question-bank/analysis/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/4884-235b298ce91108d5.js",
+      "static/chunks/2400-3017651e2475293e.js",
+      "static/chunks/app/admin/question-bank/analysis/page-1379e63b3d3e7d8b.js"
+    ],
+    "/admin/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/app/admin/page-ac95bc052fe1f874.js"
+    ],
+    "/admin/institutes/new/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/app/admin/institutes/new/page-e7a6718249f07809.js"
+    ],
+    "/admin/question-bank/manage/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/app/admin/question-bank/manage/page-8aab50bd0a3b2b60.js"
+    ],
+    "/admin/login/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/app/admin/login/page-a05b7ec2d6cfcb97.js"
+    ],
+    "/admin/institutes/[id]/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/app/admin/institutes/[id]/page-6f6503f5ef1b988c.js"
+    ],
+    "/dashboard/batches/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/app/dashboard/batches/page-595fe69682c2b90c.js"
+    ],
+    "/dashboard/layout": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/app/dashboard/layout-ae1bb8ad9a93e308.js"
+    ],
+    "/admin/question-bank/review/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/app/admin/question-bank/review/page-93cc4245d40b46df.js"
+    ],
+    "/dashboard/analytics/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/4884-235b298ce91108d5.js",
+      "static/chunks/208-bf1aedb37ab6bf9c.js",
+      "static/chunks/2400-3017651e2475293e.js",
+      "static/chunks/app/dashboard/analytics/page-b2526974bd4b4b52.js"
+    ],
+    "/dashboard/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/app/dashboard/page-caba661bbb130167.js"
+    ],
+    "/dashboard/batches/[id]/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/app/dashboard/batches/[id]/page-d6a23e730a04fd41.js"
+    ],
+    "/admin/question-bank/generate/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/app/admin/question-bank/generate/page-74deb242587042f5.js"
+    ],
+    "/dashboard/students/[id]/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/app/dashboard/students/[id]/page-144a150d16787de8.js"
+    ],
+    "/admin/question-bank/upload/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/5048-4fb2417894f21d31.js",
+      "static/chunks/app/admin/question-bank/upload/page-8667c212870bc2b6.js"
+    ],
+    "/dashboard/students/new/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/app/dashboard/students/new/page-227c2819d56f0617.js"
+    ],
+    "/dashboard/students/upload/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/5048-4fb2417894f21d31.js",
+      "static/chunks/app/dashboard/students/upload/page-e2fa62e835871543.js"
+    ],
+    "/learn/lectures/[id]/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/1513-921c61dd2077d3ed.js",
+      "static/chunks/app/learn/lectures/[id]/page-e0d797475a6817c2.js"
+    ],
+    "/learn/layout": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/app/learn/layout-9aed8e01485243ea.js"
+    ],
+    "/learn/current-affairs/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/1513-921c61dd2077d3ed.js",
+      "static/chunks/6235-387d02e46c98091b.js",
+      "static/chunks/app/learn/current-affairs/page-d1dfd6b33f34c0d0.js"
+    ],
+    "/dashboard/students/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/app/dashboard/students/page-cbdff566a08b784e.js"
+    ],
+    "/learn/quiz/[subject]/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/8726-6f2f8a8810671dbe.js",
+      "static/chunks/1513-921c61dd2077d3ed.js",
+      "static/chunks/app/learn/quiz/[subject]/page-237634b7af495951.js"
+    ],
+    "/learn/lectures/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/app/learn/lectures/page-d20062f89d7c03a3.js"
+    ],
+    "/learn/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/4884-235b298ce91108d5.js",
+      "static/chunks/208-bf1aedb37ab6bf9c.js",
+      "static/chunks/app/learn/page-09ad284d0d35f6da.js"
+    ],
+    "/learn/profile/page": [
+      "static/chunks/webpack-a49c8ca6c946e420.js",
+      "static/chunks/fd9d1056-8009c470549762e2.js",
+      "static/chunks/7023-17ebda5e5d0c3055.js",
+      "static/chunks/main-app-bc6041559e74af2b.js",
+      "static/chunks/998-da741ea0c67c82dd.js",
+      "static/chunks/2291-f9d0f323e309dc99.js",
+      "static/chunks/4884-235b298ce91108d5.js",
+      "static/chunks/208-bf1aedb37ab6bf9c.js",
+      "static/chunks/app/learn/profile/page-8736ca642e0551dd.js"
+    ]
+  }
+}

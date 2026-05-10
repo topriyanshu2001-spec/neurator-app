@@ -160,7 +160,7 @@ export default function CurrentAffairsPage() {
                                       <span className="font-bold text-xs mt-0.5">
                                         {isAnswered ? (isCorrect ? "✅" : wasWrong ? "❌" : "  ") : ""} {opt}.
                                       </span>
-                                      {(quiz as Record<string, string>)[`option${opt}`]}
+                                      {(quiz as unknown as Record<string, string>)[`option${opt}`]}
                                     </button>
                                   )
                                 })}
@@ -171,7 +171,7 @@ export default function CurrentAffairsPage() {
                                   {result && (
                                     <>
                                       <div className={`font-semibold text-sm mb-1 ${result.isCorrect ? "text-emerald-800" : "text-rose-800"}`}>
-                                        {result.isCorrect ? "✅ Correct!" : "❌ Incorrect."} Correct answer: {quiz.correctOption}. {(quiz as Record<string, string>)[`option${quiz.correctOption}`]}
+                                       {result.isCorrect ? "✅ Correct!" : "❌ Incorrect."} Correct answer: {quiz.correctOption}. {(quiz as unknown as Record<string, string>)[`option${quiz.correctOption}`]}
                                       </div>
                                       <p className="text-xs text-slate-600">{result.explanation}</p>
                                       {result.isCorrect && <div className="text-amber-600 text-xs font-bold mt-2">🔥 +1 Streak Point Earned!</div>}

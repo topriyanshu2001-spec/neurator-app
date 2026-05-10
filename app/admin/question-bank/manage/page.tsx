@@ -90,7 +90,7 @@ export default function ManageQuestionsPage() {
                     {["A","B","C","D"].map(opt => (
                       <div key={opt} className={`flex gap-2 px-3 py-2 rounded-lg mb-2 text-sm ${q.correctOption === opt ? "bg-emerald-50 text-emerald-800" : "bg-slate-50 text-slate-700"}`}>
                         <span className="font-bold">{q.correctOption === opt ? "✅" : "❌"} {opt}.</span>
-                        <span>{(q as Record<string, string>)[`option${opt}`]}</span>
+                        <span>{(q as unknown as Record<string, string>)[`option${opt}`]}</span>
                       </div>
                     ))}
                     <div className="mt-3 p-3 bg-blue-50 rounded-lg text-xs text-blue-800">

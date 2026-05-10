@@ -158,7 +158,7 @@ export default function LessonDetailPage() {
                         background: practiceSelected ? (opt === practiceQ.correct ? "#f0fdf4" : practiceSelected === opt ? "#fef2f2" : "transparent") : "transparent",
                       }}>
                       <span className="font-bold">{practiceSelected ? (opt === practiceQ.correct ? "✅ " : practiceSelected === opt ? "❌ " : "   ") : ""}{opt}.</span>
-                      {(practiceQ as Record<string, string>)[`option${opt}`]}
+                      {(practiceQ as unknown as Record<string, string>)[`option${opt}`]}
                     </button>
                   ))}
                 </div>

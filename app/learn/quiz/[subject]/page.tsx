@@ -124,8 +124,8 @@ export default function QuizPage() {
       body: JSON.stringify({
         conceptTag: question!.conceptTag, subject: question!.subject, topicArea: question!.conceptTag,
         wrongOption: selected, correctOption: question!.correctOption,
-        wrongOptionText: selected ? (question as Record<string, string>)[`option${selected}`] : "No answer",
-        correctOptionText: (question as Record<string, string>)[`option${question!.correctOption}`],
+        wrongOptionText: selected ? (question as unknown as Record<string, string>)[`option${selected}`] : "No answer",
+        correctOptionText: (question as unknown as Record<string, string>)[`option${question!.correctOption}`],
         questionText: question!.text,
         fallbackResult: fallbackPassed ? "PASSED" : "FAILED",
         failCount: 1, masteryScore: 0,
@@ -203,7 +203,7 @@ export default function QuizPage() {
                       style={{ borderColor: selected === opt ? brandColor : "#e2e8f0", background: selected === opt ? brandColor + "11" : "white" }}>
                       <span className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
                         style={{ background: selected === opt ? brandColor : "#f1f5f9", color: selected === opt ? "#fff" : "#64748b" }}>{opt}</span>
-                      {(question as Record<string, string>)[`option${opt}`]}
+                      {(question as unknown as Record<string, string>)[`option${opt}`]}
                     </motion.button>
                   ))}
                 </div>
@@ -242,13 +242,13 @@ export default function QuizPage() {
               <div className="text-base font-semibold text-rose-600 mb-2">🔍 X-Ray Analysis</div>
               {selected && (
                 <div className="bg-rose-50 border border-rose-200 rounded-xl p-4">
-                  <div className="text-xs font-bold text-rose-600 mb-2">❌ YOUR ANSWER: {selected}. {(question as Record<string, string>)[`option${selected}`]}</div>
-                  <p className="text-sm text-rose-800">{(result as Record<string, string>)[`explanation${selected}`]}</p>
+                  <div className="text-xs font-bold text-rose-600 mb-2">❌ YOUR ANSWER: {selected}. {(question as unknown as Record<string, string>)[`option${selected}`]}</div>
+                  <p className="text-sm text-rose-800">{(result as unknown as Record<string, string>)[`explanation${selected}`]}</p>
                 </div>
               )}
               {!selected && <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-amber-800 text-sm">⏰ Time ran out!</div>}
               <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
-                <div className="text-xs font-bold text-emerald-700 mb-2">✅ CORRECT: {result.correctOption}. {(question as Record<string, string>)[`option${result.correctOption}`]}</div>
+                <div className="text-xs font-bold text-emerald-700 mb-2">✅ CORRECT: {result.correctOption}. {(question as unknown as Record<string, string>)[`option${result.correctOption}`]}</div>
                 <p className="text-sm text-emerald-800">{result.explanationCorrect}</p>
               </div>
               <div className="bg-white border border-slate-200 rounded-xl p-4">
@@ -257,7 +257,7 @@ export default function QuizPage() {
                   {["A","B","C","D"].map(opt => (
                     <div key={opt} className={`flex gap-2 p-2.5 rounded-lg text-xs ${result.correctOption === opt ? "bg-emerald-50" : "bg-slate-50"}`}>
                       <span className="font-bold flex-shrink-0">{result.correctOption === opt ? "✅" : "❌"} {opt}.</span>
-                      <span>{(question as Record<string, string>)[`option${opt}`]} — {(result as Record<string, string>)[`explanation${opt}`]}</span>
+                      <span>{(question as unknown as Record<string, string>)[`option${opt}`]} — {(result as unknown as Record<string, string>)[`explanation${opt}`]}</span>
                     </div>
                   ))}
                 </div>
@@ -295,7 +295,7 @@ export default function QuizPage() {
                         background: fallbackSelected ? (opt === fallbackQ.correctOption ? "#f0fdf4" : fallbackSelected === opt ? "#fef2f2" : "white") : "white",
                       }}>
                       <span className="font-bold text-xs">{fallbackSelected ? (opt === fallbackQ.correctOption ? "✅" : fallbackSelected === opt ? "❌" : "") : ""} {opt}.</span>
-                      {(fallbackQ as Record<string, string>)[`option${opt}`]}
+                      {(fallbackQ as unknown as Record<string, string>)[`option${opt}`]}
                     </button>
                   ))}
                 </div>
@@ -367,7 +367,7 @@ export default function QuizPage() {
                             className="w-full flex gap-2 items-center p-2.5 rounded-lg border text-xs text-left font-[inherit]"
                             style={{ borderColor: practiceSelected ? (opt === practiceQ.correct ? "#10b981" : practiceSelected === opt ? "#ef4444" : "#e2e8f0") : "#e2e8f0", background: practiceSelected ? (opt === practiceQ.correct ? "#f0fdf4" : practiceSelected === opt ? "#fef2f2" : "white") : "white" }}>
                             <span className="font-bold">{practiceSelected ? (opt === practiceQ.correct ? "✅" : practiceSelected === opt ? "❌" : "") : ""}{opt}.</span>
-                            {(practiceQ as Record<string, string>)[`option${opt}`]}
+                            {(practiceQ as unknown as Record<string, string>)[`option${opt}`]}
                           </button>
                         ))}
                       </div>

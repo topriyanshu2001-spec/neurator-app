@@ -34,7 +34,7 @@ export async function POST(req: Request) {
   })
 
   const newSession = await prisma.quizSession.create({
-    data: { userId: session.user.id, subject, batchId: session.user.batchId as string | undefined },
+    data: { userId: session.user.id, subject, batchId: (session.user as any).batchId as string | undefined },
   })
 
   return NextResponse.json(newSession)

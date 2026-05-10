@@ -43,7 +43,7 @@ export default async function StudentHome() {
     <LearnShell>
       <StudentHomeClient
         user={user ? { name: user.name, studentId: user.studentId, instituteName: user.institute?.name || "NeuraTutor", currentStreak: user.currentStreak } : null}
-        subjectData={subjectData}
+        subjectData={subjectData as any}
         masteries={masteries}
         weakConcepts={weakConcepts}
         recentPosts={recentPosts.map(p => ({ id: p.id, title: p.title, category: p.category, summary: p.summary }))}
