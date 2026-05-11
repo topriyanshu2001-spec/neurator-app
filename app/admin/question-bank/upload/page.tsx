@@ -105,7 +105,7 @@ ${text.slice(0, 15000)}`
           <div>
             <label className="block text-sm font-medium mb-1.5">Year</label>
             <select value={year} onChange={e => setYear(e.target.value)} className="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm">
-              {[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024].map(y => <option key={y} value={y}>{y}</option>)}
+              {[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026].map(y => <option key={y} value={y}>{y}</option>)}
             </select>
           </div>
           <div>
