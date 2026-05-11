@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic'
 import { prisma } from "@/lib/prisma"
 import { AdminShell } from "@/components/admin/AdminShell"
 import Link from "next/link"
@@ -57,3 +58,4 @@ export default async function InstitutesPage() {
     </AdminShell>
   )
 }
+

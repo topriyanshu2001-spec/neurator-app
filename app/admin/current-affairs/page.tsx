@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic'
 "use client"
 import { useEffect, useState } from "react"
 import { AdminShell } from "@/components/admin/AdminShell"
@@ -90,3 +91,4 @@ export default function AdminCurrentAffairsPage() {
     </AdminShell>
   )
 }
+

@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic'
 import { AdminShell } from "@/components/admin/AdminShell"
 import { prisma } from "@/lib/prisma"
 import { getServerSession } from "next-auth"
@@ -56,3 +57,4 @@ export default async function AdminsPage() {
     </AdminShell>
   )
 }
+
