@@ -56,5 +56,5 @@ export default withAuth(
 )
 
 export const config = {
-  matcher: ["/admin/((?!login).*)", "/dashboard/:path*", "/learn/:path*", "/change-password"],
+  matcher: ["/admin/((?!login$).*)", "/dashboard/:path*", "/learn/:path*", "/change-password"],
 }
