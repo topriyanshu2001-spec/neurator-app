@@ -49,9 +49,9 @@ export async function GET() {
 export async function POST() {
   try {
     const bcrypt = await import('bcryptjs')
-    const hash = await bcrypt.hash('password', 10)
-    await prisma.$executeRawUnsafe(`UPDATE "SuperAdmin" SET "password" = '${hash}' WHERE "email" = 'topriyanshu2001@gmail.com'`)
-    return NextResponse.json({ success: true, message: "Password reset!" })
+    const hash = await bcrypt.hash('Test@1234', 10)
+    await prisma.$executeRawUnsafe(`INSERT INTO "User" ("id", "studentId", "name", "email", "password", "role", "isActive", "forcePasswordChange", "currentStreak", "createdAt") VALUES ('test-student-1', 'STU001', 'Test Student', 'test@neurator.com', '${hash}', 'STUDENT', true, false, 0, NOW()) ON CONFLICT ("id") DO NOTHING`)
+    return NextResponse.json({ success: true, message: "Test student created!" })
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 500 })
   }
