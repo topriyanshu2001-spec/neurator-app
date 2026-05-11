@@ -25,8 +25,7 @@ export default function AdminLoginPage() {
       return
     }
     toast.success("Welcome, Super Admin!")
-    router.push("/admin")
-    router.refresh()
+    setTimeout(() => { window.location.href = "/admin" }, 500)
     setLoading(false)
   }
 
@@ -72,3 +71,4 @@ export default function AdminLoginPage() {
     </div>
   )
 }
+
