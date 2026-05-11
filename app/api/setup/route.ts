@@ -44,6 +44,8 @@ export async function GET() {
   } catch (err: any) {
     return NextResponse.json({ error: err.message, completed: results }, { status: 500 })
   }
+}
+
 export async function POST() {
   try {
     const bcrypt = await import('bcryptjs')
