@@ -44,14 +44,16 @@ export default withAuth(
 
     return NextResponse.next()
   },
+  },
   {
     callbacks: {
-  authorized: ({ token, req }) => {
-    const path = req.nextUrl.pathname
-    if (path === '/admin/login') return true
-    return !!token
-  },
-},
+      authorized: () => true,
+    },
+  }
+)
+export const config = {
+  matcher: ["/admin/((?!login$).*)", "/dashboard/:path*", "/learn/:path*", "/change-password"],
+}
   }
 )
 
