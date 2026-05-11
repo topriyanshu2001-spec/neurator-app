@@ -1,4 +1,3 @@
-export const dynamic = 'force-dynamic'
 "use client"
 import { useState } from "react"
 import { AdminShell } from "@/components/admin/AdminShell"

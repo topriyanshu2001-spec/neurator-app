@@ -1,4 +1,3 @@
-export const dynamic = 'force-dynamic'
 "use client"
 import { useState, useCallback } from "react"
 import { useDropzone } from "react-dropzone"
