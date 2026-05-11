@@ -44,4 +44,13 @@ export async function GET() {
   } catch (err: any) {
     return NextResponse.json({ error: err.message, completed: results }, { status: 500 })
   }
+export async function POST() {
+  try {
+    const bcrypt = await import('bcryptjs')
+    const hash = await bcrypt.hash('password', 10)
+    await prisma.$executeRawUnsafe(`UPDATE "SuperAdmin" SET "password" = '${hash}' WHERE "email" = 'topriyanshu2001@gmail.com'`)
+    return NextResponse.json({ success: true, message: "Password reset!" })
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message }, { status: 500 })
+  }
 }
