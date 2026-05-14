@@ -1,20 +1,23 @@
 ﻿"use client"
 import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter, useParams } from "next/navigation"
 import toast from "react-hot-toast"
 import { AdminShell } from "@/components/admin/AdminShell"
 
-export default function EditInstitutePage({ params }: { params: { id: string } }) {
+export default function EditInstitutePage() {
   const router = useRouter()
+  const params = useParams()
+  const id = params.id as string
   const [loading, setLoading] = useState(false)
   const [fetching, setFetching] = useState(true)
   const [form, setForm] = useState({ name: "", slug: "", primaryColor: "#6366f1", contactEmail: "", contactPhone: "", maxSeats: 100, isActive: true })
 
   useEffect(() => {
-    fetch("/api/admin/institutes/" + params.id)
+    if (!id) return
+    fetch("/api/admin/institutes/" + id)
       .then(r => r.json())
       .then(data => { setForm(data); setFetching(false) })
-  }, [params.id])
+  }, [id])
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value, type, checked } = e.target
@@ -24,7 +27,7 @@ export default function EditInstitutePage({ params }: { params: { id: string } }
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
-    const res = await fetch("/api/admin/institutes/" + params.id, {
+    const res = await fetch("/api/admin/institutes/" + id, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(form),
