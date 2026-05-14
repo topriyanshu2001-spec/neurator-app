@@ -49,9 +49,12 @@ export async function GET() {
 export async function POST() {
   try {
     const bcrypt = await import('bcryptjs')
-    const hash = await bcrypt.hash('Test@1234', 10)
-    await prisma.$executeRawUnsafe(`INSERT INTO "User" ("id", "studentId", "name", "email", "password", "role", "isActive", "forcePasswordChange", "currentStreak", "createdAt") VALUES ('test-student-1', 'STU001', 'Test Student', 'test@neurator.com', '${hash}', 'STUDENT', true, false, 0, NOW()) ON CONFLICT ("id") DO NOTHING`)
-    return NextResponse.json({ success: true, message: "Test student created!" })
+    const studentHash = await bcrypt.hash('Test@1234', 10)
+    const adminHash = await bcrypt.hash('Admin@1234', 10)
+    await prisma.$executeRawUnsafe(`INSERT INTO "Institute" ("id","name","slug","primaryColor","maxSeats","isActive","licenseExpiry","createdAt") VALUES ('test-institute-1','Test Institute','test-institute','#6366f1',100,true,NOW() + INTERVAL '1 year',NOW()) ON CONFLICT DO NOTHING`)
+    await prisma.$executeRawUnsafe(`INSERT INTO "User" ("id","studentId","name","email","password","role","instituteId","isActive","forcePasswordChange","currentStreak","createdAt") VALUES ('test-student-1','STU001','Test Student','test@neurator.com','${studentHash}','STUDENT','test-institute-1',true,false,0,NOW()) ON CONFLICT ("id") DO NOTHING`)
+    await prisma.$executeRawUnsafe(`INSERT INTO "User" ("id","studentId","name","email","password","role","instituteId","isActive","forcePasswordChange","currentStreak","createdAt") VALUES ('test-admin-1','ADM001','Test Admin','admin@neurator.com','${adminHash}','INSTITUTE_ADMIN','test-institute-1',true,false,0,NOW()) ON CONFLICT ("id") DO NOTHING`)
+    return NextResponse.json({ success: true, message: "Test accounts created!" })
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 500 })
   }
