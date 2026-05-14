@@ -41,7 +41,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             return (
               <Link key={item.href} href={item.href}
                 className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${active ? "bg-indigo-600/20 text-indigo-400 font-medium" : "text-slate-400 hover:text-white hover:bg-slate-800"}`}>
-                <span className="w-5 text-center font-bold">{item.icon}</span>{item.label}
+                {item.label}
               </Link>
             )
           })}
