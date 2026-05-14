@@ -1,68 +1,85 @@
+﻿"use client"
+import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
+import toast from "react-hot-toast"
 import { AdminShell } from "@/components/admin/AdminShell"
-import { prisma } from "@/lib/prisma"
-import { getServerSession } from "next-auth"
-import { authOptions } from "@/lib/auth"
-import { notFound } from "next/navigation"
-import { format } from "date-fns"
 
-export default async function InstituteDetailPage({ params }: { params: { id: string } }) {
-  const session = await getServerSession(authOptions)
-  if (!session) return null
+export default function EditInstitutePage({ params }: { params: { id: string } }) {
+  const router = useRouter()
+  const [loading, setLoading] = useState(false)
+  const [fetching, setFetching] = useState(true)
+  const [form, setForm] = useState({ name: "", slug: "", primaryColor: "#6366f1", contactEmail: "", contactPhone: "", maxSeats: 100, isActive: true })
 
-  const institute = await prisma.institute.findUnique({
-    where: { id: params.id },
-    include: { _count: { select: { users: true, batches: true } } },
-  })
-  if (!institute) notFound()
+  useEffect(() => {
+    fetch("/api/admin/institutes/" + params.id)
+      .then(r => r.json())
+      .then(data => { setForm(data); setFetching(false) })
+  }, [params.id])
 
-  const studentCount = await prisma.user.count({ where: { instituteId: institute.id, role: "STUDENT" } })
-  const sessionCount = await prisma.quizSession.count({ where: { user: { instituteId: institute.id } } })
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const { name, value, type, checked } = e.target
+    setForm(f => ({ ...f, [name]: type === "checkbox" ? checked : value }))
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    setLoading(true)
+    const res = await fetch("/api/admin/institutes/" + params.id, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    })
+    const data = await res.json()
+    if (!res.ok) { toast.error(data.error || "Failed to update"); setLoading(false); return }
+    toast.success("Institute updated!")
+    router.push("/admin/institutes")
+  }
+
+  if (fetching) return <AdminShell><div className="p-8">Loading...</div></AdminShell>
 
   return (
     <AdminShell>
       <div className="p-8 max-w-2xl">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold"
-            style={{ background: institute.primaryColor }}>
-            {institute.name.charAt(0)}
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold">{institute.name}</h1>
-            <div className="text-sm text-slate-400 font-mono">{institute.slug}</div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4 mb-6">
+        <h1 className="text-2xl font-bold mb-6">Edit Institute</h1>
+        <form onSubmit={handleSubmit} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
           {[
-            { label: "Students", value: studentCount },
-            { label: "Quiz Sessions", value: sessionCount },
-            { label: "Max Seats", value: institute.maxSeats },
-            { label: "License Expiry", value: format(institute.licenseExpiry, "dd MMM yyyy") },
-          ].map(s => (
-            <div key={s.label} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-              <div className="text-2xl font-bold" style={{ color: institute.primaryColor }}>{s.value}</div>
-              <div className="text-sm text-slate-400 mt-1">{s.label}</div>
+            { label: "Institute Name", name: "name", placeholder: "GPAT Gurukul Academy", required: true },
+            { label: "Slug", name: "slug", placeholder: "gpat-gurukul", required: true },
+            { label: "Contact Email", name: "contactEmail", placeholder: "contact@institute.com", type: "email" },
+            { label: "Contact Phone", name: "contactPhone", placeholder: "9876543210" },
+          ].map(f => (
+            <div key={f.name}>
+              <label className="block text-sm font-medium mb-1">{f.label}</label>
+              <input name={f.name} value={(form as any)[f.name] || ""} onChange={handleChange}
+                placeholder={f.placeholder} type={f.type || "text"} required={f.required}
+                className="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-slate-800" />
             </div>
           ))}
-        </div>
-
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-          <h3 className="font-semibold mb-4">Institute Details</h3>
-          <div className="space-y-3 text-sm">
-            {[
-              ["Contact Email", institute.contactEmail || "—"],
-              ["Contact Phone", institute.contactPhone || "—"],
-              ["Brand Color", institute.primaryColor],
-              ["Status", institute.isActive ? "Active" : "Inactive"],
-              ["Created", format(institute.createdAt, "dd MMM yyyy")],
-            ].map(([label, value]) => (
-              <div key={label as string} className="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800 last:border-0">
-                <span className="text-slate-500">{label}</span>
-                <span className="font-medium">{value}</span>
-              </div>
-            ))}
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium mb-1">Brand Color</label>
+              <input type="color" name="primaryColor" value={form.primaryColor} onChange={handleChange}
+                className="w-full h-10 rounded-lg border border-slate-200 cursor-pointer" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Max Seats</label>
+              <input type="number" name="maxSeats" value={form.maxSeats} onChange={handleChange}
+                className="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-slate-800" />
+            </div>
           </div>
-        </div>
+          <div className="flex items-center gap-2">
+            <input type="checkbox" name="isActive" checked={form.isActive} onChange={handleChange} id="isActive" />
+            <label htmlFor="isActive" className="text-sm font-medium">Active</label>
+          </div>
+          <div className="flex gap-3 pt-2">
+            <button type="submit" disabled={loading}
+              className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-lg text-sm font-medium disabled:opacity-60">
+              {loading ? "Saving..." : "Save Changes"}
+            </button>
+            <button type="button" onClick={() => router.back()}
+              className="border border-slate-200 dark:border-slate-700 px-6 py-2.5 rounded-lg text-sm">Cancel</button>
+          </div>
+        </form>
       </div>
     </AdminShell>
   )

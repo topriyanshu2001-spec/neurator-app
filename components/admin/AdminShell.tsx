@@ -1,18 +1,19 @@
-"use client"
+﻿"use client"
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { signOut } from "next-auth/react"
 
 const NAV = [
-  { href: "/admin", label: "Dashboard", icon: "🏠", exact: true },
-  { href: "/admin/institutes", label: "Institutes", icon: "🏫" },
-  { href: "/admin/question-bank/upload", label: "PDF Upload", icon: "📤" },
-  { href: "/admin/question-bank/analysis", label: "Analysis", icon: "📊" },
-  { href: "/admin/question-bank/manage", label: "Questions", icon: "❓" },
-  { href: "/admin/question-bank/generate", label: "AI Generate", icon: "🤖" },
-  { href: "/admin/current-affairs", label: "Current Affairs", icon: "📰" },
-  { href: "/admin/admins", label: "Admins", icon: "👥" },
+  { href: "/admin", label: "Dashboard", icon: "ðŸ ", exact: true },
+  { href: "/admin/institutes", label: "Institutes", icon: "ðŸ«" },
+  { href: "/admin/question-bank/upload", label: "PDF Upload", icon: "ðŸ“¤" },
+  { href: "/admin/question-bank/analysis", label: "Analysis", icon: "ðŸ“Š" },
+  { href: "/admin/question-bank/manage", label: "Questions", icon: "â“" },
+  { href: "/admin/question-bank/generate", label: "AI Generate", icon: "ðŸ¤–" },
+  { href: "/admin/current-affairs", label: "Current Affairs", icon: "ðŸ“°" },
+  { href: "/admin/students", label: "Students", icon: "S", exact: false },
+  { href: "/admin/admins", label: "Admins", icon: "ðŸ‘¥" },
 ]
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
@@ -30,7 +31,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <aside className="w-56 bg-slate-900 flex flex-col shrink-0">
         <div className="p-4 border-b border-slate-800">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-lg">🧠</div>
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-lg">ðŸ§ </div>
             <div>
               <div className="text-sm font-bold text-white">NeuraTutor</div>
               <div className="text-xs text-slate-500">Super Admin</div>
@@ -53,7 +54,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <button onClick={handleLogout}
             className="w-full text-left px-3 py-2 text-xs text-slate-500 hover:text-rose-400 rounded-lg hover:bg-slate-800 transition-colors"
           >
-            🚪 Sign Out
+            ðŸšª Sign Out
           </button>
         </div>
       </aside>
@@ -64,3 +65,4 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     </div>
   )
 }
+
