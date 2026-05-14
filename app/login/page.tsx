@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { signIn } from "next-auth/react"
@@ -10,7 +10,7 @@ type LoginMode = "student" | "institute" | "superadmin"
 const MODE_CONFIG = {
   student: {
     label: "Student",
-    emoji: "🎓",
+    emoji: "ðŸŽ“",
     color: "from-indigo-600 to-violet-600",
     accent: "bg-indigo-600 hover:bg-indigo-700",
     ring: "focus:ring-indigo-500",
@@ -20,7 +20,7 @@ const MODE_CONFIG = {
   },
   institute: {
     label: "Institute Admin",
-    emoji: "🏫",
+    emoji: "ðŸ«",
     color: "from-emerald-600 to-teal-600",
     accent: "bg-emerald-600 hover:bg-emerald-700",
     ring: "focus:ring-emerald-500",
@@ -30,7 +30,7 @@ const MODE_CONFIG = {
   },
   superadmin: {
     label: "Super Admin",
-    emoji: "⚙️",
+    emoji: "âš™ï¸",
     color: "from-rose-600 to-pink-600",
     accent: "bg-rose-600 hover:bg-rose-700",
     ring: "focus:ring-rose-500",
@@ -84,8 +84,8 @@ export default function LoginPage() {
 
       // Redirect based on mode
       if (mode === "superadmin") router.push("/admin")
-      else if (mode === "institute") router.push("/dashboard")
-      else router.push("/learn")
+      else if (mode === "institute") window.location.href = "/dashboard"
+      else window.location.href = "/learn"
 
       router.refresh()
     } catch {
@@ -115,7 +115,7 @@ export default function LoginPage() {
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-3 mb-3">
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-2xl shadow-lg">
-              🧠
+              ðŸ§ 
             </div>
             <div className="text-left">
               <h1 className="text-2xl font-bold text-white">NeuraTutor</h1>
@@ -188,7 +188,7 @@ export default function LoginPage() {
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 text-lg"
                 >
-                  {showPassword ? "🙈" : "👁️"}
+                  {showPassword ? "ðŸ™ˆ" : "ðŸ‘ï¸"}
                 </button>
               </div>
             </div>
@@ -219,27 +219,28 @@ export default function LoginPage() {
               onClick={fillDemo}
               className="w-full py-2.5 px-4 rounded-xl border border-slate-600 text-slate-300 text-sm font-medium hover:bg-slate-700/50 transition-all flex items-center justify-center gap-2"
             >
-              <span>⚡</span>
+              <span>âš¡</span>
               Fill Demo Credentials
             </button>
             <div className="mt-3 bg-slate-900/60 rounded-xl p-3 text-xs text-slate-400 space-y-1">
               <div className="font-semibold text-slate-300 mb-1.5">Demo Accounts:</div>
-              <div className="flex justify-between"><span>🎓 Student:</span><span className="font-mono">student1@gpatgurukul.com</span></div>
+              <div className="flex justify-between"><span>ðŸŽ“ Student:</span><span className="font-mono">student1@gpatgurukul.com</span></div>
               <div className="flex justify-between"><span className="text-right">Password:</span><span className="font-mono">Student@1234</span></div>
               <div className="border-t border-slate-700 my-1.5" />
-              <div className="flex justify-between"><span>🏫 Institute:</span><span className="font-mono">admin@gpatgurukul.com</span></div>
+              <div className="flex justify-between"><span>ðŸ« Institute:</span><span className="font-mono">admin@gpatgurukul.com</span></div>
               <div className="flex justify-between"><span>Password:</span><span className="font-mono">Institute@1234</span></div>
               <div className="border-t border-slate-700 my-1.5" />
-              <div className="flex justify-between"><span>⚙️ Super Admin:</span><span className="font-mono">admin@neurator.com</span></div>
+              <div className="flex justify-between"><span>âš™ï¸ Super Admin:</span><span className="font-mono">admin@neurator.com</span></div>
               <div className="flex justify-between"><span>Password:</span><span className="font-mono">Admin@1234</span></div>
             </div>
           </div>
         </div>
 
         <p className="text-center text-slate-500 text-xs mt-6">
-          NeuraTutor © 2025 · Adaptive AI Learning for GPAT
+          NeuraTutor Â© 2025 Â· Adaptive AI Learning for GPAT
         </p>
       </div>
     </div>
   )
 }
+
