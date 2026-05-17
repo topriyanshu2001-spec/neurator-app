@@ -340,5 +340,6 @@ export default function LandingPage() {
       </div>
     </div>
   )
-}', [System.Text.Encoding]::UTF8)
+}
+
 
