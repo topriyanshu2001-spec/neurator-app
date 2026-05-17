@@ -1,13 +1,14 @@
-"use client"
+﻿"use client"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { signOut, useSession } from "next-auth/react"
 
 const NAV = [
-  { href: "/learn", label: "Dashboard", icon: "🏠", exact: true },
-  { href: "/learn/lectures", label: "Lecture Hall", icon: "📚" },
-  { href: "/learn/current-affairs", label: "Current Affairs", icon: "📰" },
-  { href: "/learn/profile", label: "Profile", icon: "👤" },
+  { href: "/learn", label: "Dashboard", exact: true },
+  { href: "/learn/tutor", label: "AI Tutor" },
+  { href: "/learn/current-affairs", label: "Current Affairs" },
+  { href: "/learn/lectures", label: "Lecture Hall" },
+  { href: "/learn/profile", label: "Profile" },
 ]
 
 export function LearnShell({ children }: { children: React.ReactNode }) {
@@ -31,7 +32,9 @@ export function LearnShell({ children }: { children: React.ReactNode }) {
           </div>
           <div className="text-sm font-semibold text-white leading-tight">{session?.user?.name}</div>
           <div className="text-xs mt-0.5 font-mono" style={{ color: "rgba(255,255,255,0.6)" }}>{session?.user?.studentId}</div>
-          <div className="text-xs mt-1 font-semibold" style={{ color: "rgba(255,255,255,0.9)" }}>🔥 {(session?.user as { currentStreak?: number })?.currentStreak ?? 0} day streak</div>
+          <div className="text-xs mt-1 font-semibold" style={{ color: "rgba(255,255,255,0.9)" }}>
+            {(session?.user as any)?.currentStreak ?? 0} day streak
+          </div>
         </div>
         <nav className="flex-1 p-2 space-y-0.5">
           {NAV.map(item => {
@@ -40,14 +43,14 @@ export function LearnShell({ children }: { children: React.ReactNode }) {
               <Link key={item.href} href={item.href}
                 className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-all"
                 style={{ background: active ? "rgba(255,255,255,0.2)" : "transparent", color: active ? "#fff" : "rgba(255,255,255,0.65)" }}>
-                <span>{item.icon}</span>{item.label}
+                {item.label}
               </Link>
             )
           })}
         </nav>
         <div className="p-3" style={{ borderTop: "0.5px solid rgba(255,255,255,0.15)" }}>
           <button onClick={handleLogout} className="w-full text-left px-3 py-2 text-xs rounded-lg" style={{ color: "rgba(255,255,255,0.55)" }}>
-            🚪 Sign Out
+            Sign Out
           </button>
         </div>
       </aside>
