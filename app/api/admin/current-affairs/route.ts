@@ -11,37 +11,32 @@ export async function GET() {
   return NextResponse.json(posts)
 }
 
-export async function POST(req: Request) {
+export async function POST() {
   const session = await getServerSession(authOptions)
   if (!session || session.user.role !== "SUPER_ADMIN") return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   try {
-    const apiKey = process.env.NEWS_API_KEY
-    const res = await fetch("https://newsapi.org/v2/everything?q=pharmacy+drug+FDA+medicine+GPAT&language=en&sortBy=publishedAt&pageSize=10&apiKey=" + apiKey)
-    const data = await res.json()
-    if (!data.articles?.length) return NextResponse.json({ error: "No articles found" }, { status: 500 })
+    const today = new Date().toISOString().split("T")[0]
+    const geminiRes = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=" + process.env.ANTHROPIC_API_KEY, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts: [{ text: "Generate 10 recent pharmacy and drug-related current affairs news items relevant for GPAT exam preparation. Include real drug approvals, FDA news, pharmaceutical research, drug recalls, new medicines. Make them educational and exam-relevant. Return ONLY valid JSON array, no markdown: [{\"title\":\"...\",\"summary\":\"2-3 sentence summary\",\"fullContent\":\"4-5 sentence detailed explanation\",\"category\":\"DRUG_APPROVAL\",\"examRelevance\":\"why important for GPAT\",\"quizQuestion\":\"MCQ question\",\"optionA\":\"...\",\"optionB\":\"...\",\"optionC\":\"...\",\"optionD\":\"...\",\"correctOption\":\"A\",\"explanation\":\"...\"}]" }] }] })
+    })
+    const geminiData = await geminiRes.json()
+    const raw = geminiData.candidates?.[0]?.content?.parts?.[0]?.text || "[]"
+    const articles = JSON.parse(raw.replace(/```json|```/g, "").trim())
     await prisma.currentAffairsPost.deleteMany({})
     let saved = 0
-    for (const article of data.articles) {
-      if (!article.title || !article.description) continue
-      const geminiRes = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=" + process.env.ANTHROPIC_API_KEY, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ parts: [{ text: "Based on this pharmacy news, create GPAT exam content. Return ONLY valid JSON no markdown: {\"examRelevance\":\"2-3 sentences why relevant for GPAT\",\"fullContent\":\"4-5 sentence explanation\",\"quizQuestion\":\"MCQ question\",\"optionA\":\"...\",\"optionB\":\"...\",\"optionC\":\"...\",\"optionD\":\"...\",\"correctOption\":\"A\",\"explanation\":\"why correct\"}\n\nNews title: " + article.title + "\nDescription: " + article.description }] }] })
-      })
-      const geminiData = await geminiRes.json()
-      const raw = geminiData.candidates?.[0]?.content?.parts?.[0]?.text || "{}"
-      let enriched: any = {}
-      try { enriched = JSON.parse(raw.replace(/```json|```/g, "").trim()) } catch { enriched = {} }
+    for (const a of articles) {
       await prisma.currentAffairsPost.create({
         data: {
-          title: article.title,
-          summary: article.description,
-          fullContent: enriched.fullContent || article.description,
-          category: "PHARMACY_NEWS",
-          examRelevance: enriched.examRelevance || "Relevant to GPAT",
-          quizQuestion: JSON.stringify({ question: enriched.quizQuestion || article.title, optionA: enriched.optionA || "Option A", optionB: enriched.optionB || "Option B", optionC: enriched.optionC || "Option C", optionD: enriched.optionD || "Option D", correctOption: enriched.correctOption || "A", explanation: enriched.explanation || "" }),
+          title: a.title,
+          summary: a.summary,
+          fullContent: a.fullContent,
+          category: a.category || "PHARMACY_NEWS",
+          examRelevance: a.examRelevance,
+          quizQuestion: JSON.stringify({ question: a.quizQuestion, optionA: a.optionA, optionB: a.optionB, optionC: a.optionC, optionD: a.optionD, correctOption: a.correctOption, explanation: a.explanation }),
           isPublished: true,
-          publishedAt: new Date(article.publishedAt),
+          publishedAt: new Date(),
         }
       })
       saved++
