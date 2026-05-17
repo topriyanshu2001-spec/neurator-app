@@ -11,7 +11,7 @@ interface Post {
 export default function AdminCurrentAffairsPage() {
   const [posts, setPosts] = useState<Post[]>([])
   const [loading, setLoading] = useState(true)
-  const [refreshing, setRefreshing] = useState(false)
+  const [generating, setGenerating] = useState(false)
 
   async function fetchPosts() {
     const res = await fetch("/api/admin/current-affairs")
@@ -21,13 +21,13 @@ export default function AdminCurrentAffairsPage() {
 
   useEffect(() => { fetchPosts() }, [])
 
-  async function refreshNews() {
-    setRefreshing(true)
-    const res = await fetch("/api/cron/daily-news")
+  async function generateNews() {
+    setGenerating(true)
+    const res = await fetch("/api/admin/current-affairs", { method: "POST" })
     const data = await res.json()
-    if (res.ok) { toast.success("Fetched " + data.saved + " fresh news articles!"); fetchPosts() }
-    else toast.error("Failed to refresh news")
-    setRefreshing(false)
+    if (res.ok) { toast.success("Fetched " + data.saved + " fresh news!"); fetchPosts() }
+    else toast.error(data.error || "Failed to fetch news")
+    setGenerating(false)
   }
 
   async function togglePublish(post: Post) {
@@ -44,10 +44,10 @@ export default function AdminCurrentAffairsPage() {
       <div className="p-8">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl font-bold">Current Affairs</h1>
-          <button onClick={refreshNews} disabled={refreshing}
+          <button onClick={generateNews} disabled={generating}
             className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-60 flex items-center gap-2">
-            {refreshing && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />}
-            {refreshing ? "Fetching..." : "Refresh Latest News"}
+            {generating && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />}
+            {generating ? "Fetching news..." : "Fetch Latest News"}
           </button>
         </div>
         {loading ? <div className="text-slate-400 py-8 text-center">Loading...</div> : (
@@ -73,7 +73,7 @@ export default function AdminCurrentAffairsPage() {
                 </div>
               </div>
             ))}
-            {posts.length === 0 && <div className="text-center py-12 text-slate-400">No posts yet. Click Refresh News above!</div>}
+            {posts.length === 0 && <div className="text-center py-12 text-slate-400">No posts yet. Click Fetch Latest News!</div>}
           </div>
         )}
       </div>
