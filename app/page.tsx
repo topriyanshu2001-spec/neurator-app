@@ -1,5 +1,4 @@
-﻿[System.IO.File]::WriteAllText("C:\Users\priya\Downloads\neurator-complete\neurator\app\page.tsx", '"use client"
-import Link from "next/link"
+﻿import Link from "next/link"
 import { useState } from "react"
 
 function NeuraTutorLogo({ size = 48 }: { size?: number }) {
@@ -342,3 +341,4 @@ export default function LandingPage() {
     </div>
   )
 }', [System.Text.Encoding]::UTF8)
+
