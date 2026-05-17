@@ -1,4 +1,5 @@
-﻿import Link from "next/link"
+﻿"use client"
+import Link from "next/link"
 import { useState } from "react"
 
 function NeuraTutorLogo({ size = 48 }: { size?: number }) {
@@ -341,5 +342,6 @@ export default function LandingPage() {
     </div>
   )
 }
+
 
 
