@@ -10,6 +10,7 @@ const NAV = [
   { href: "/admin/question-bank/upload", label: "PDF Upload", icon: "U" },
   { href: "/admin/question-bank/analysis", label: "Analysis", icon: "A" },
   { href: "/admin/question-bank/manage", label: "Questions", icon: "Q" },
+  { href: "/admin/question-bank/book-notes", label: "Book Notes" },
   { href: "/admin/question-bank/generate", label: "AI Generate", icon: "G" },
   { href: "/admin/current-affairs", label: "Current Affairs", icon: "C" },
   { href: "/admin/students", label: "Students", icon: "S" },
@@ -58,3 +59,4 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     </div>
   )
 }
+
