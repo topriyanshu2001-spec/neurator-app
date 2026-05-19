@@ -15,63 +15,40 @@ export default function PDFUploadPage() {
   const onDrop = useCallback((f: File[]) => setFiles(f), [])
   const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop, accept: { "application/pdf": [".pdf"] }, multiple: true })
 
-  async function readPDFText(file: File): Promise<string> {
-    return new Promise((resolve) => {
+  async function toBase64(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
       const reader = new FileReader()
-      reader.onload = async (e) => {
-        try {
-          const pdfjsLib = await import("pdfjs-dist")
-          pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"
-          const typedArray = new Uint8Array(e.target?.result as ArrayBuffer)
-          const pdf = await pdfjsLib.getDocument({ data: typedArray }).promise
-          let text = ""
-          for (let i = 1; i <= Math.min(pdf.numPages, 15); i++) {
-            const page = await pdf.getPage(i)
-            const content = await page.getTextContent()
-            text += content.items.map((item: any) => item.str).join(" ") + "\n"
-          }
-          resolve(text)
-        } catch { resolve("") }
+      reader.onload = () => {
+        const result = reader.result as string
+        resolve(result.split(",")[1])
       }
-      reader.readAsArrayBuffer(file)
+      reader.onerror = reject
+      reader.readAsDataURL(file)
     })
-  }
-
-  async function extractWithGemini(text: string, fileYear: string): Promise<any[]> {
-    const key = process.env.NEXT_PUBLIC_GEMINI_API_KEY
-    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=" + key, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: "Extract ALL MCQs from this GPAT " + fileYear + " paper. Return ONLY valid JSON array, no markdown: [{\"text\":\"question\",\"optionA\":\"a\",\"optionB\":\"b\",\"optionC\":\"c\",\"optionD\":\"d\",\"correctOption\":\"A\",\"conceptTag\":\"topic\",\"topicArea\":\"broad area\",\"difficulty\":5,\"difficultyLabel\":\"MODERATE\",\"explanationCorrect\":\"why correct\",\"explanationA\":\"about a\",\"explanationB\":\"about b\",\"explanationC\":\"about c\",\"explanationD\":\"about d\"}]\n\nPaper:\n" + text.slice(0, 14000) }] }]
-      })
-    })
-    const data = await res.json()
-    const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || "[]"
-    try { return JSON.parse(raw.replace(/```json|```/g, "").trim()) } catch { return [] }
   }
 
   async function handleUpload() {
     if (!files.length) return toast.error("Select PDF files first")
     let totalSaved = 0
+
     for (const file of files) {
       try {
-        setStage("Reading " + file.name + "...")
-        const text = await readPDFText(file)
-        if (!text.trim()) { toast.error("Could not read " + file.name); continue }
-        setStage("AI extracting questions from " + file.name + "...")
-        const questions = await extractWithGemini(text, year)
-        if (!questions.length) { toast.error("No questions found in " + file.name); continue }
-        setStage("Saving " + questions.length + " questions...")
+        setStage("Converting " + file.name + "...")
+        const base64 = await toBase64(file)
+
+        setStage("AI reading and extracting questions from " + file.name + "...")
         const res = await fetch("/api/admin/upload-pdf", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ questions, year: parseInt(year), subject })
+          body: JSON.stringify({ pdfBase64: base64, year: parseInt(year), subject, fileName: file.name })
         })
         const data = await res.json()
+        if (!res.ok) { toast.error("Failed: " + (data.error || file.name)); continue }
         totalSaved += data.successCount || 0
         toast.success(file.name + ": " + (data.successCount || 0) + " questions saved!")
-      } catch (err) { toast.error("Failed: " + file.name) }
+      } catch (err) {
+        toast.error("Failed: " + file.name)
+      }
     }
     setStage(null)
     setResult({ successCount: totalSaved, filesProcessed: files.length })
@@ -85,7 +62,7 @@ export default function PDFUploadPage() {
         <div {...getRootProps()} className={"border-2 border-dashed rounded-xl p-12 text-center cursor-pointer mb-5 " + (isDragActive ? "border-indigo-500 bg-indigo-50" : "border-slate-300 hover:border-indigo-400")}>
           <input {...getInputProps()} />
           <div className="text-4xl mb-3">PDF</div>
-          {files.length === 0 ? <p className="font-semibold">Drop GPAT past paper PDFs here</p> : <div>{files.map(f => <p key={f.name} className="text-sm font-medium">{f.name}</p>)}</div>}
+          {files.length === 0 ? <p className="font-semibold">Drop GPAT past paper PDFs here</p> : <div>{files.map(f => <p key={f.name} className="text-sm font-medium">{f.name} ({(f.size/1024).toFixed(0)}KB)</p>)}</div>}
           <p className="text-sm text-slate-400 mt-2">Multiple files supported</p>
         </div>
         <div className="grid grid-cols-2 gap-4 mb-5">
